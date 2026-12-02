@@ -20,6 +20,38 @@ let users = []; // Se rellena con una copia de initialUsers al cargar la página
 
 // ===== C2: Añadir fila y total de usuarios =====
 
+function addUserRow(user) {
+    const tabla = document.querySelector("#usersBody");
+    const contador = document.querySelector("#usersCount");
+
+    let tr = document.createElement("tr");
+    tr.dataset.id = user.id;
+
+    const hobbies = user.hobbies.join(", ");
+    const cardNumber = maskCard(user.card.number);
+
+    const datos = [
+        user.name,
+        user.age,
+        user.country,
+        hobbies,
+        user.food,
+        user.flavor,
+        cardNumber,
+        user.card.expiry
+    ];
+
+    datos.forEach(dato =>{
+        const td = document.createElement("td");
+        td.textContent = dato;
+        tr.appendChild(td);
+    });
+
+    tabla.appendChild(tr);
+
+    const total = tabla.querySelectorAll("tr").length;
+    contador.textContent = total;
+}
 
 // ===== D1: Mostrar y quitar errores de validación =====
 
