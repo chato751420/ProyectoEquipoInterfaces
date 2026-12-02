@@ -16,6 +16,30 @@ let users = []; // Se rellena con una copia de initialUsers al cargar la página
 
 
 // ===== C1: Renderizado de tabla y usuarios iniciales =====
+function createUserRow(user) {
+      const tr = document.createElement("tr");
+      tr.dataset.id = user.id;
+
+      const values = [
+        user.id, user.name, user.age, user.country,
+        user.hobbies.join(", "), user.food, user.flavor,
+        maskCard(user.card.number)
+      ];
+
+      values.forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+      return tr;
+    }
+
+    function renderTable(users) {
+      const body = document.getElementById("usersBody");
+      body.innerHTML = "";
+      users.forEach(user => body.appendChild(createUserRow(user)));
+      document.getElementById("usersCount").textContent = users.length;
+    }
 
 
 // ===== C2: Añadir fila y total de usuarios =====
