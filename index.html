@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alta de usuarios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+    <h1 class="h3 mb-4">Alta de usuarios</h1>
+
+    <div class="row g-4">
+
+        <!-- Columna izquierda: formulario -->
+        <div class="col-lg-5">
+            <!-- ===== ZONA B: formulario (equipo B) ===== -->
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Nuevo usuario</h2>
+
+                    <form id="userForm" novalidate>
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="name" placeholder="Nombre y apellidos">
+                            <div id="nameError" class="invalid-feedback"></div>
+                        </div>
+
+                        <!-- Edad -->
+                        <div class="mb-3">
+                            <label for="age" class="form-label">Edad</label>
+                            <input type="text" inputmode="numeric" class="form-control" id="age" placeholder="Edad">
+                            <div id="ageError" class="invalid-feedback"></div>
+                        </div>
+
+                        <!-- País -->
+                        <div class="mb-3">
+                            <label for="country" class="form-label">País</label>
+                            <select class="form-select" id="country">
+                                <option value="">-- Elige una opción --</option>
+                                <option value="España">España</option>
+                                <option value="Portugal">Portugal</option>
+                                <option value="Francia">Francia</option>
+                                <option value="Italia">Italia</option>
+                                <option value="Alemania">Alemania</option>
+                            </select>
+                            <div id="countryError" class="invalid-feedback"></div>
+                        </div>
+
+                        <!-- Aficiones -->
+                        <div class="mb-3">
+                            <label class="form-label d-block">Aficiones</label>
+                            <div id="hobbiesGroup">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="hobby" id="hobbyAll"
+                                           value="Todas">
+                                    <label class="form-check-label" for="hobbyAll">Todas</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="hobby" id="hobbyTenis"
+                                           value="Tenis">
+                                    <label class="form-check-label" for="hobbyTenis">Tenis</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="hobby" id="hobbyCocina"
+                                           value="Cocina">
+                                    <label class="form-check-label" for="hobbyCocina">Cocina</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="hobby" id="hobbyViajar"
+                                           value="Viajar">
+                                    <label class="form-check-label" for="hobbyViajar">Viajar</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="hobby" id="hobbyCaminar"
+                                           value="Caminar">
+                                    <label class="form-check-label" for="hobbyCaminar">Caminar</label>
+                                </div>
+                            </div>
+                            <div id="hobbiesError" class="invalid-feedback d-block"></div>
+                        </div>
+
+                        <!-- Comida -->
+                        <div class="mb-3">
+                            <label class="form-label d-block">Comida</label>
+                            <div id="foodGroup">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="food" id="foodPizza"
+                                           value="Pizza">
+                                    <label class="form-check-label" for="foodPizza">Pizza</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="food" id="foodHamburguesa"
+                                           value="Hamburguesa">
+                                    <label class="form-check-label" for="foodHamburguesa">Hamburguesa</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="food" id="foodEnsalada"
+                                           value="Ensalada">
+                                    <label class="form-check-label" for="foodEnsalada">Ensalada</label>
+                                </div>
+                            </div>
+                            <div id="foodError" class="invalid-feedback d-block"></div>
+                        </div>
+
+                        <!-- Sabor -->
+                        <div class="mb-3">
+                            <label for="flavor" class="form-label">Sabor</label>
+                            <input type="text" class="form-control" id="flavor" list="flavorList"
+                                   placeholder="Elige una comida primero" disabled>
+                            <datalist id="flavorList"></datalist>
+                            <div id="flavorError" class="invalid-feedback"></div>
+                        </div>
+
+                        <!-- Tarjeta de crédito -->
+                        <fieldset class="border rounded p-3 mb-3">
+                            <legend class="float-none w-auto px-2 fs-6 text-muted">Tarjeta de crédito</legend>
+
+                            <div class="mb-3">
+                                <label for="cardNumber" class="form-label">Número</label>
+                                <input type="text" inputmode="numeric" class="form-control" id="cardNumber"
+                                       placeholder="NNNN NNNN NNNN NNNN">
+                                <div id="cardNumberError" class="invalid-feedback"></div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <label for="expiry" class="form-label">Caducidad</label>
+                                    <input type="text" inputmode="numeric" class="form-control" id="expiry"
+                                           placeholder="MM/AA">
+                                    <div id="expiryError" class="invalid-feedback"></div>
+                                </div>
+                                <div class="col-6">
+                                    <label for="cvv" class="form-label">Código de seguridad</label>
+                                    <input type="text" inputmode="numeric" class="form-control" id="cvv"
+                                           placeholder="NNN">
+                                    <div id="cvvError" class="invalid-feedback"></div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Botón Crear -->
+                        <button type="submit" id="createBtn" class="btn btn-primary">Crear</button>
+                    </form>
+                </div>
+            </div>
+            <!-- ===== FIN ZONA B ===== -->
+        </div>
+
+        <!-- Columna derecha: tabla -->
+        <div class="col-lg-7">
+            <!-- ===== ZONA C: tabla (equipo C) ===== -->
+            <section id="usersZone">
+                <h2 class="h5">Usuarios</h2>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Edad</th>
+                            <th>País</th>
+                            <th>Aficiones</th>
+                            <th>Comida</th>
+                            <th>Sabor</th>
+                            <th>Tarjeta</th>
+                        </tr>
+                        </thead>
+                        <tbody id="usersBody"></tbody>
+                    </table>
+                </div>
+                <p class="text-muted">Total: <span id="usersCount">0</span> usuarios</p>
+            </section>
+            <!-- ===== FIN ZONA C ===== -->
+        </div>
+    </div>
+
+    <!-- Debajo: zona de mensajes -->
+    <!-- ===== ZONA D: mensajes (equipo D) ===== -->
+
+    <!-- ===== FIN ZONA D ===== -->
+</div>
+
+<!-- ===== ZONA D: modal de verificación (equipo D) ===== -->
+
+<!-- ===== FIN MODAL ===== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/usersLogic.js"></script>
+<script src="js/usersUI.js"></script>
+</body>
+</html>
