@@ -14,6 +14,38 @@ let users = []; // Se rellena con una copia de initialUsers al cargar la página
 
 // ===== B5: Comida y sabores del datalist =====
 
+function onFoodChange(radio) {
+  const food = radio.value;
+  const flavorInput = document.getElementById('flavor');
+  const flavorList = document.getElementById('flavorList');
+
+  const foodError = validateFood(food);
+  setFieldError('food', foodError);
+
+  const flavors = getFlavors(food);
+  const fragment = document.createDocumentFragment();
+
+  flavors.forEach((flavor) => {
+    const option = document.createElement('option');
+    option.value = flavor;
+    fragment.appendChild(option);
+  });
+
+  flavorList.replaceChildren(fragment);
+
+  flavorInput.value = '';
+  flavorInput.disabled = flavors.length === 0;
+  setFieldError('flavor', '');
+}
+
+function onFlavorChange(input) {
+  const selectedRadio = document.querySelector('#userForm input[name="food"]:checked');
+  const food = selectedRadio ? selectedRadio.value : '';
+
+  const flavorError = validateFlavor(input.value, food);
+  setFieldError('flavor', flavorError);
+}
+
 
 // ===== C1: Renderizado de tabla y usuarios iniciales =====
 
